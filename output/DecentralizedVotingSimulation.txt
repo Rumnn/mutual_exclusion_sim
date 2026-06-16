@@ -1,0 +1,21 @@
+=== DECENTRALIZED VOTING MUTUAL EXCLUSION SIMULATION ===
+Replicas/coordinators: C0..C4, majority needed = 3
+P1 requests votes from all coordinators
+C0 -> P1: VOTE
+C1 -> P1: VOTE
+C2 -> P1: VOTE
+P1 collected votes = 3, ENTER critical section
+P2 requests votes while P1 is using the resource
+C0 -> P2: DENY
+C1 -> P2: DENY
+C2 -> P2: DENY
+C3 -> P2: VOTE
+C4 -> P2: VOTE
+P2 collected votes = 2 < 3, so P2 backs off and waits
+P1 exits and releases its votes
+P2 retries after backoff
+C0 -> P2: VOTE
+C1 -> P2: VOTE
+C2 -> P2: VOTE
+P2 collected votes = 3, ENTER critical section
+RESULT: A process can enter only after receiving a majority of votes.

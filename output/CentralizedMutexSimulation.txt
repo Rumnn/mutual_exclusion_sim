@@ -1,0 +1,22 @@
+=== CENTRALIZED MUTUAL EXCLUSION SIMULATION ===
+P1 -> Coordinator: REQUEST
+Coordinator -> P1: GRANT
+P2 -> Coordinator: REQUEST
+Coordinator: P2 is queued because P1 is using resource
+P3 -> Coordinator: REQUEST
+Coordinator: P3 is queued because P1 is using resource
+P1: ENTER critical section
+P1: uses shared resource safely
+P1: EXIT critical section
+P1 -> Coordinator: RELEASE
+Coordinator -> P2: GRANT from waiting queue
+P2: ENTER critical section
+P2: uses shared resource safely
+P2: EXIT critical section
+P2 -> Coordinator: RELEASE
+Coordinator -> P3: GRANT from waiting queue
+P3: ENTER critical section
+P3: uses shared resource safely
+P3: EXIT critical section
+P3 -> Coordinator: RELEASE
+RESULT: At any moment, only the process granted by Coordinator enters the critical section.

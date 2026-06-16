@@ -1,0 +1,30 @@
+=== TOKEN-RING MUTUAL EXCLUSION SIMULATION ===
+Logical ring: P0 -> P1 -> P2 -> P3 -> P4 -> P0
+Initial token holder: P0
+Step 1: Token at P0
+P0: does not need resource, passes token
+Step 2: Token at P1
+P1: ENTER critical section
+P1: uses shared resource safely
+P1: EXIT critical section
+Step 3: Token at P2
+P2: ENTER critical section
+P2: uses shared resource safely
+P2: EXIT critical section
+Step 4: Token at P3
+P3: does not need resource, passes token
+Step 5: Token at P4
+P4: ENTER critical section
+P4: uses shared resource safely
+P4: EXIT critical section
+Step 6: Token at P0
+P0: does not need resource, passes token
+Step 7: Token at P1
+P1: does not need resource, passes token
+Step 8: Token at P2
+P2: does not need resource, passes token
+Step 9: Token at P3
+P3: does not need resource, passes token
+Step 10: Token at P4
+P4: does not need resource, passes token
+RESULT: Only the token holder can enter the critical section; starvation is avoided by ring order.

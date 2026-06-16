@@ -1,0 +1,17 @@
+=== RICART-AGRAWALA DISTRIBUTED MUTEX SIMULATION ===
+Processes: P0, P1, P2
+P0 broadcasts REQUEST(resource, pid=0, timestamp=8)
+P2 broadcasts REQUEST(resource, pid=2, timestamp=12)
+P1 is idle, so P1 sends OK to P0 and P2
+P0 and P2 compare timestamps: lower timestamp has higher priority
+Priority order: [P0(t=8), P2(t=12)]
+P2 -> P0: OK, because P0 has smaller timestamp
+P0 queues request from P2 until it exits
+P0: received 2 OK messages, ENTER critical section
+P0: uses shared resource safely
+P0: EXIT critical section
+P0 -> P2: delayed OK
+P2: now received all OK messages, ENTER critical section
+P2: uses shared resource safely
+P2: EXIT critical section
+RESULT: Mutual exclusion is guaranteed by total ordering of Lamport timestamps.
